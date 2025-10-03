@@ -1,13 +1,42 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'my-angular-project';
+  // --- Интерполяция ---
+  title = 'About Our Team';
+  mission = 'We build delightful software for everyone';
+
+  // --- Property binding ---
+  photoUrl = 'assets/team.jpg.jpg';
+  isButtonDisabled = false;
+  likes = 0;
+
+  // --- Event binding ---
+  showMessage = false;
+
+  toggleMessage() {
+    this.showMessage = !this.showMessage;
+  }
+
+  likeTeam() {
+    this.likes++;
+  }
+
+  // --- Two-way binding ---
+  name = '';
+  email = '';
+  subscribed = false;
+
+  subscribe() {
+    this.subscribed = true;
+  }
 }
