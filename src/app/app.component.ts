@@ -1,42 +1,40 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { PokemonListComponent } from './pokemon-list/pokemon-list.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, PokemonListComponent],
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
   // --- Интерполяция ---
   title = 'About Our Team';
-  mission = 'We build delightful software for everyone';
+  mission = 'We are passionate about building innovative web applications.';
+  photoUrl = 'https://via.placeholder.com/300';
+  isButtonDisabled = true;
 
-  // --- Property binding ---
-  photoUrl = 'assets/team.jpg.jpg';
-  isButtonDisabled = false;
   likes = 0;
-
-  // --- Event binding ---
   showMessage = false;
-
-  toggleMessage() {
-    this.showMessage = !this.showMessage;
-  }
+  name = '';
+  email = '';
+  subscribed = false;
 
   likeTeam() {
     this.likes++;
   }
 
-  // --- Two-way binding ---
-  name = '';
-  email = '';
-  subscribed = false;
+  toggleMessage() {
+    this.showMessage = !this.showMessage;
+  }
 
   subscribe() {
-    this.subscribed = true;
+    if (this.email) {
+      this.subscribed = true;
+    }
   }
 }
