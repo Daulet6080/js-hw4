@@ -1,0 +1,10 @@
+<div class="container">
+  <h2>Pokémon List</h2>
+  <button (click)="loadPokemons()">Load Pokémon</button>
+
+  <ul *ngIf="isLoaded">
+    <li *ngFor="let p of pokemons">
+      {{ p.name | titlecase }}
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,42 @@
+<div class="about-us">
+
+  <!-- 1. Интерполяция -->
+  <h1>{{ title }}</h1>
+  <p>{{ mission }}</p>
+
+  <!-- 2. Property Binding -->
+  <img [src]="photoUrl" alt="Team photo">
+  <button [disabled]="isButtonDisabled">Disabled Button Example</button>
+
+  <!-- 3. Event Binding -->
+  <div>
+    <button (click)="likeTeam()">👍 Like</button>
+    <span>Likes: {{ likes }}</span>
+  </div>
+
+  <div>
+    <button (click)="toggleMessage()">Toggle Message</button>
+    <p *ngIf="showMessage">Thank you for visiting!</p>
+  </div>
+
+  <!-- 4. Two-Way Binding -->
+  <div>
+    <label>
+      Enter your name:
+      <input [(ngModel)]="name" placeholder="Your name">
+    </label>
+    <p>Hello, {{ name }}</p>
+  </div>
+
+  <div>
+    <label>
+      Leave your email:
+      <input [(ngModel)]="email" placeholder="Email">
+    </label>
+    <button (click)="subscribe()">Subscribe</button>
+    <p *ngIf="subscribed">Thanks, {{ email }}, we’ll be in touch!</p>
+  </div>
+
+</div>
+
+<app-pokemon-list></app-pokemon-list>
